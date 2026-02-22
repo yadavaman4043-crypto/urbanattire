@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Attire</title>
+
+<!-- FAVICON (TAB THUMBNAIL) -->
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/892/892458.png">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:#f6f6f6;
+  color:#222;
+}
+
+/* HEADER */
+header{
+  background:#fff;
+  padding:15px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #eee;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:700;
+}
+
+nav a{
+  margin:0 10px;
+  text-decoration:none;
+  color:#444;
+  font-size:14px;
+}
+
+/* HERO */
+.hero {
+  margin: 1rem;
+  padding: 4rem 2rem;
+  border-radius: 1.5rem;
+
+  /* NEW IMAGE */
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.45),
+      rgba(0,0,0,0.45)
+    ),
+    url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: #fff;
+}
+
+
+.hero-content{
+  position:relative;
+  max-width:500px;
+}
+
+.hero h1{
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  font-size:15px;
+  opacity:0.9;
+}
+
+.hero button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  background:#ff7a18;
+  color:#fff;
+  border-radius:25px;
+  cursor:pointer;
+}
+
+/* PROMO */
+.promo{
+  margin:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+
+.promo div{
+  background:#fff;
+  border-radius:15px;
+  padding:20px;
+}
+
+/* SECTION */
+.section{
+  margin:30px 20px;
+}
+
+.section h2{
+  margin-bottom:15px;
+}
+
+/* CATEGORIES */
+.categories{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+}
+
+.category{
+  min-width:130px;
+  background:#fff;
+  border-radius:15px;
+  padding:10px;
+  text-align:center;
+}
+
+.category img{
+  width:100%;
+  height:100px;              /* FIXED HEIGHT */
+  object-fit:cover;          /* FIX UNEVEN SPACE */
+  border-radius:10px;
+  display:block;
+}
+
+.category p{
+  margin-top:8px;
+  font-size:14px;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.product{
+  background:#fff;
+  border-radius:15px;
+  padding:15px;
+}
+
+.product img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.product h4{
+  margin:10px 0 5px;
+}
+
+.product span{
+  color:#ff7a18;
+  font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{
+    padding:30px;
+  }
+  .hero h1{
+    font-size:28px;
+  }
+}
+
+/* SHOP PAGE LAYOUT */
+.shop-wrapper{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:25px;
+  margin:40px 20px;
+}
+
+/* FILTER SIDEBAR */
+.filters{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+}
+
+.filters h3{
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+.filter-group{
+  margin-bottom:20px;
+}
+
+.filter-group h4{
+  font-size:14px;
+  margin-bottom:10px;
+  color:#444;
+}
+
+.filter-group label{
+  display:flex;
+  align-items:center;
+  font-size:13px;
+  margin-bottom:8px;
+  cursor:pointer;
+}
+
+.filter-group input{
+  margin-right:8px;
+}
+
+/* PRODUCT GRID */
+.shop-products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.shop-product{
+  background:#fff;
+  border-radius:18px;
+  padding:15px;
+  transition:0.3s;
+}
+
+.shop-product:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.shop-product img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.shop-product h4{
+  font-size:15px;
+  margin:10px 0 5px;
+}
+
+.shop-product p{
+  font-size:13px;
+  color:#666;
+}
+
+.shop-product span{
+  display:block;
+  margin-top:6px;
+  font-weight:600;
+  color:#ff7a18;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .shop-wrapper{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* MODAL */
+.product-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.modal-content{
+  background:#fff;
+  width:90%;
+  max-width:900px;
+  border-radius:20px;
+  padding:20px;
+  position:relative;
+}
+
+.close-modal{
+  position:absolute;
+  right:20px;
+  top:15px;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.modal-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.modal-images img{
+  width:100%;
+  border-radius:15px;
+  object-fit:cover;
+}
+
+.thumbs{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.thumbs img{
+  width:70px;
+  height:70px;
+  cursor:pointer;
+  border-radius:10px;
+  object-fit:cover;
+  opacity:0.7;
+}
+
+.thumbs img:hover{
+  opacity:1;
+}
+
+.modal-details h2{
+  margin-bottom:5px;
+}
+
+.rating{
+  color:#ff7a18;
+  font-size:14px;
+}
+
+.modal-details h3{
+  margin:15px 0;
+  color:#ff7a18;
+}
+
+.sizes button{
+  margin-right:8px;
+  padding:6px 12px;
+  border-radius:20px;
+  border:1px solid #ddd;
+  background:#fff;
+  cursor:pointer;
+}
+
+.sizes .active{
+  background:#ff7a18;
+  color:#fff;
+  border:none;
+}
+
+.quantity{
+  margin:15px 0;
+}
+
+.quantity button{
+  padding:5px 12px;
+}
+
+.buy-btn{
+  width:100%;
+  padding:12px;
+  background:#ff7a18;
+  color:#fff;
+  border:none;
+  border-radius:25px;
+  margin-top:10px;
+}
+
+.cart-btn{
+  width:100%;
+  padding:12px;
+  background:#222;
+  color:#fff;
+  border:none;
+  border-radius:25px;
+  margin-top:10px;
+}
+
+@media(max-width:768px){
+  .modal-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:#ddd;
+  margin-top:60px;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+  padding:50px 20px;
+}
+
+.footer-container h4{
+  margin-bottom:15px;
+  color:#fff;
+}
+
+.footer-container p,
+.footer-container a{
+  font-size:14px;
+  color:#bbb;
+  text-decoration:none;
+  display:block;
+  margin-bottom:8px;
+}
+
+.footer-container a:hover{
+  color:#ff7a18;
+}
+
+.social-icons{
+  display:flex;
+  gap:15px;
+  margin-top:10px;
+}
+
+.social-icons a{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#222;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:16px;
+}
+
+.social-icons a:hover{
+  background:#ff7a18;
+}
+
+/* NEWSLETTER */
+.newsletter input{
+  width:100%;
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  margin-bottom:10px;
+}
+
+.newsletter button{
+  width:100%;
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  background:#ff7a18;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom{
+  border-top:1px solid #222;
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+  color:#aaa;
+}
+
+
+.interface-section{
+  display:none;
+  margin:40px 20px;
+}
+
+.interface-section h2{
+  margin-bottom:20px;
+}
+
+/* GLOBAL RESPONSIVE FIXES */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+/* STICKY NAVBAR */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #222;
+  border-radius: 2px;
+}
+
+/* MOBILE NAV */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: #fff;
+    width: 100%;
+    flex-direction: column;
+    display: none;
+    padding: 15px 0;
+  }
+
+  .nav-links a {
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* SHOW MENU */
+.nav-links.show {
+  display: flex;
+}
+
+/* SMOOTH SCROLL */
+html {
+  scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Urban Attire</div>
+  <nav class="main-nav">
+  <a href="#" onclick="openSection('men')">Men</a>
+  <a href="#" onclick="openSection('women')">Women</a>
+  <a href="#" onclick="openSection('children')">Children</a>
+  <a href="#" onclick="openSection('brands')">Brands</a>
+</nav>
+</header>
+
+
+<nav class="main-nav">
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<section id="home"></section>
+<section id="about"></section>
+<section id="services"></section>
+<section id="contact"></section>
+
+
+
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Summer Arrival of Outfit</h1>
+    <p>Discover fresh fashion styles and elevate your wardrobe.</p>
+    <button>Explore Product</button>
+  </div>
+</section>
+
+
+
+<section class="promo">
+  <div>
+    <h3>Where dreams meet couture</h3>
+    <p>Premium fashion made for you</p>
+  </div>
+  <div>
+    <h3>Enchanting styles for every woman</h3>
+    <p>Elegant & modern collections</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Browse by categories</h2>
+  <div class="categories">
+
+    <!-- SHOES (FIXED IMAGE) -->
+    <div class="category">
+      <div class="categories">
+
+  <div class="category">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80">
+    <p>Shoes</p>
+  </div>
+
+  <div class="category">
+    <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=400&q=80">
+    <p>Bags</p>
+  </div>
+
+  <div class="category">
+    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80">
+    <p>T-Shirts</p>
+  </div>
+
+  <div class="category">
+    <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?auto=format&fit=crop&w=400&q=80">
+    <p>Jackets</p>
+  </div>
+
+  <div class="category">
+    <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=400&q=80">
+    <p>Hoodies</p>
+  </div>
+
+  <div class="category">
+    <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=400&q=80">
+    <p>Jeans</p>
+  </div>
+
+  <div class="category">
+    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=400&q=80">
+    <p>Accessories</p>
+  </div>
+
+</div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2>Popular products</h2>
+  <div class="products">
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80">
+      <h4>Urban Jacket</h4>
+      <span>₹2,999</span>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=600&q=80">
+      <h4>Classic Shirt</h4>
+      <span>₹1,499</span>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80">
+      <h4>Modern Wear</h4>
+      <span>₹1,999</span>
+    </div>
+
+  </div>
+  
+    <section class="section">
+  <h2>All Products</h2>
+
+  <div class="shop-wrapper">
+
+    <!-- FILTER SIDEBAR -->
+    <aside class="filters">
+      <h3>Filter</h3>
+
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox"> Jackets</label>
+        <label><input type="checkbox"> T-Shirts</label>
+        <label><input type="checkbox"> Shirts</label>
+        <label><input type="checkbox"> Hoodies</label>
+        <label><input type="checkbox"> Jeans</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price</h4>
+        <label><input type="checkbox"> Under ₹1,500</label>
+        <label><input type="checkbox"> ₹1,500 – ₹3,000</label>
+        <label><input type="checkbox"> Above ₹3,000</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Size</h4>
+        <label><input type="checkbox"> S</label>
+        <label><input type="checkbox"> M</label>
+        <label><input type="checkbox"> L</label>
+        <label><input type="checkbox"> XL</label>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS GRID -->
+    <div class="shop-products">
+
+      <div class="shop-product">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80">
+        <h4>Olive Blazer</h4>
+        <p>Premium Wear</p>
+        <span>₹3,499</span>
+      </div>
+
+      <div class="shop-product">
+        <img src="https://images.unsplash.com/photo-1603252109360-909baaf261c7?auto=format&fit=crop&w=600&q=80">
+        <h4>White Linen Shirt</h4>
+        <p>Summer Essential</p>
+        <span>₹1,799</span>
+      </div>
+
+      <div class="shop-product">
+        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80">
+        <h4>Printed Oversized Tee</h4>
+        <p>Street Style</p>
+        <span>₹1,099</span>
+      </div>
+
+      <div class="shop-product">
+        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80">
+        <h4>Minimal Hoodie</h4>
+        <p>Casual Comfort</p>
+        <span>₹2,299</span>
+      </div>
+
+      <div class="shop-product">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80">
+        <h4>Slim Fit Jeans</h4>
+        <p>Urban Fit</p>
+        <span>₹2,199</span>
+      </div>
+
+      <div class="shop-product">
+        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80">
+        <h4>Beige Casual Jacket</h4>
+        <p>Everyday Wear</p>
+        <span>₹3,099</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+  </div>
+</section>
+</section>
+<!-- PRODUCT DETAILS MODAL -->
+<div class="product-modal" id="productModal">
+  <div class="modal-content">
+
+    <span class="close-modal" onclick="closeModal()">×</span>
+
+    <div class="modal-grid">
+
+      <!-- LEFT: IMAGES -->
+      <div class="modal-images">
+        <img id="modalMainImage" src="">
+        <div class="thumbs">
+          <img onclick="changeImage(this)" src="">
+          <img onclick="changeImage(this)" src="">
+          <img onclick="changeImage(this)" src="">
+        </div>
+      </div>
+
+      <!-- RIGHT: DETAILS -->
+      <div class="modal-details">
+        <h2 id="modalTitle"></h2>
+        <p class="rating">★★★★★ <span>(4.8)</span></p>
+        <h3 id="modalPrice"></h3>
+
+        <div class="sizes">
+          <p>Size</p>
+          <button>S</button>
+          <button class="active">M</button>
+          <button>L</button>
+          <button>XL</button>
+        </div>
+
+        <div class="quantity">
+          <p>Quantity</p>
+          <button onclick="qty(-1)">−</button>
+          <span id="qtyValue">1</span>
+          <button onclick="qty(1)">+</button>
+        </div>
+
+        <button class="buy-btn">Buy Now</button>
+        <button class="cart-btn">Add to Cart</button>
+
+        <div class="description">
+          <h4>Product Details</h4>
+          <p>
+            Premium quality fabric designed for comfort and style.
+            Suitable for casual and semi-formal occasions.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+const modal = document.getElementById("productModal");
+const modalImg = document.getElementById("modalMainImage");
+const modalTitle = document.getElementById("modalTitle");
+const modalPrice = document.getElementById("modalPrice");
+const qtyValue = document.getElementById("qtyValue");
+
+/* OPEN MODAL FOR ALL PRODUCTS */
+document.querySelectorAll(".shop-product, .product").forEach(item=>{
+  item.addEventListener("click",()=>{
+    const img = item.querySelector("img").src;
+    const title = item.querySelector("h4").innerText;
+    const price = item.querySelector("span").innerText;
+
+    modalImg.src = img;
+    modalTitle.innerText = title;
+    modalPrice.innerText = price;
+
+    document.querySelectorAll(".thumbs img").forEach(t=>{
+      t.src = img;
+    });
+
+    qtyValue.innerText = 1;
+    modal.style.display = "flex";
+  });
+});
+
+function closeModal(){
+  modal.style.display = "none";
+}
+
+function changeImage(el){
+  modalImg.src = el.src;
+}
+
+function qty(val){
+  let current = parseInt(qtyValue.innerText);
+  current += val;
+  if(current < 1) current = 1;
+  qtyValue.innerText = current;
+}
+
+
+
+function openSection(sectionId){
+  // Hide all interfaces
+  document.querySelectorAll('.interface-section').forEach(sec=>{
+    sec.style.display = "none";
+  });
+
+  // Show selected interface
+  const activeSection = document.getElementById(sectionId);
+  if(activeSection){
+    activeSection.style.display = "block";
+    activeSection.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+</script>
+
+
+<!-- MEN INTERFACE -->
+<section class="interface-section" id="men">
+  <h2>Men's Collection</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80">
+      <h4>Men Urban Jacket</h4>
+      <span>₹2,999</span>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633">
+      <h4>Oversized T-shirts</h4>
+      <span>₹1,099</span>
+    </div>
+  </div>
+</section>
+
+<!-- WOMEN INTERFACE -->
+<section class="interface-section" id="women">
+  <h2>Women's Collection</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://images.pexels.com/photos/6457515/pexels-photo-6457515.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Women Top">
+      <h4>elegant top's</h4>
+      <span>₹3,499</span>
+    </div>
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1603252109360-909baaf261c7">
+      <h4>Linen Shirt</h4>
+      <span>₹1,799</span>
+    </div>
+  </div>
+</section>
+
+<!-- CHILDREN INTERFACE -->
+<section class="interface-section" id="children">
+  <h2>Children's Wear</h2>
+  <div class="products">
+    <div class="product">
+      <img src="https://images.pexels.com/photos/3555380/pexels-photo-3555380.jpeg?auto=compress&cs=tinysrgb&w=600">
+      <h4>Kids Hoodie</h4>
+      <span>₹1,299</span>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS INTERFACE -->
+<section class="interface-section" id="brands">
+  <h2>Our Brands</h2>
+  <div class="promo">
+    <div><h3>Nike</h3><p>Sporty Lifestyle</p></div>
+    <div><h3>Zara</h3><p>Modern Fashion</p></div>
+    <div><h3>H&M</h3><p>Everyday Wear</p></div>
+  </div>
+</section>
+
+<footer>
+
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div>
+      <h4>Urban Attire</h4>
+      <p>Modern fashion for everyday lifestyle.  
+      Designed for comfort, style & confidence.</p>
+
+      <div class="social-icons">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="Twitter">🐦</a>
+        <a href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+
+    <!-- SHOP -->
+    <div>
+      <h4>Shop</h4>
+      <a href="#">Men</a>
+      <a href="#">Women</a>
+      <a href="#">Children</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Sale</a>
+    </div>
+
+    <!-- HELP -->
+    <div>
+      <h4>Customer Service</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping & Returns</a>
+      <a href="#">Order Tracking</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter">
+      <h4>Newsletter</h4>
+      <p>Subscribe to get updates on new arrivals & offers</p>
+      <input type="email" placeholder="Enter your email">
+      <button>Subscribe</button>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Urban Attire. All rights reserved.
+  </div>
+
+</footer>
+</body>
+</html>
