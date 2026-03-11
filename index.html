@@ -1000,14 +1000,34 @@ function toggleMenu() {
   </div>
 
 </footer>
-  <script src="https://cdn.vapi.ai/web.js"></script>
+ <script src="https://cdn.vapi.ai/web.js"></script>
 
 <script>
 const vapi = new Vapi("0cc76fdd-c5ea-41ac-aac7-cc38de555c0c");
 
-vapi.start("2c93e67d-3562-41e5-8f6c-264f32a4f3a0");
+// create a floating button
+const button = document.createElement("button");
+button.innerText = "Talk to AI";
+button.style.position = "fixed";
+button.style.bottom = "20px";
+button.style.right = "20px";
+button.style.padding = "12px 18px";
+button.style.background = "black";
+button.style.color = "white";
+button.style.border = "none";
+button.style.borderRadius = "10px";
+button.style.cursor = "pointer";
+button.style.zIndex = "9999";
+
+// start assistant when clicked
+button.onclick = () => {
+  vapi.start("2c93e67d-3562-41e5-8f6c-264f32a4f3a0");
+};
+
+document.body.appendChild(button);
 </script>
 
 </body>
 
 </html>
+
